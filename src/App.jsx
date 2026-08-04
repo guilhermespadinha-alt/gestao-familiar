@@ -11,7 +11,6 @@ import {
   orderBy 
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-// Configuração oficial do seu Firebase (Gestor Familiar)
 const firebaseConfig = {
   apiKey: "AIzaSyAQFZ_ucAmT7e1R1UNaWnkrnqIWvIfKYYI",
   authDomain: "gestor-familiar-d99bf.firebaseapp.com",
@@ -22,7 +21,6 @@ const firebaseConfig = {
   measurementId: "G-NS1WX18GJ9"
 };
 
-// Inicialização da App e do Firestore
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
@@ -52,7 +50,6 @@ export default function App() {
   const [utilizador, setUtilizador] = useState('Guilherme');
   const [categoria, setCategoria] = useState('Alimentação');
 
-  // Leitura em tempo real do Firestore
   useEffect(() => {
     const q = query(collection(db, 'transacoes'), orderBy('data', 'desc'));
 
@@ -144,8 +141,22 @@ export default function App() {
     'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
   ];
 
+  const estiloSelect = {
+    width: '100%',
+    padding: '10px 8px',
+    borderRadius: '8px',
+    border: '1px solid #d4d4d8',
+    backgroundColor: '#ffffff',
+    color: '#18181b',
+    fontSize: '13px',
+    WebkitAppearance: 'none',
+    MozAppearance: 'none',
+    appearance: 'none',
+    boxSizing: 'border-box'
+  };
+
   return (
-    <div style={{ maxWidth: '480px', margin: '0 auto', padding: '16px 16px 80px 16px', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', backgroundColor: '#f4f4f5', minHeight: '100vh', boxSizing: 'border-box' }}>
+    <div style={{ width: '100%', maxWidth: '500px', margin: '0 auto', padding: '16px 12px 80px 12px', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', backgroundColor: '#f4f4f5', minHeight: '100vh', boxSizing: 'border-box' }}>
       
       <header style={{ marginBottom: '16px', textAlign: 'center' }}>
         <h1 style={{ fontSize: '20px', fontWeight: 'bold', color: '#18181b', margin: 0 }}>
@@ -195,13 +206,12 @@ export default function App() {
 
       {carregando && (
         <div style={{ textAlign: 'center', padding: '12px', color: '#71717a', fontSize: '13px' }}>
-          ⚡ A ligar à base de dados Firebase...
+          ⚡ A ligar à base de dados...
         </div>
       )}
 
       {!carregando && abaAtiva === 'movimentos' && (
         <>
-          {/* Cartão de Saldo Geral e Balanço Individual Atualizado */}
           <div style={{ backgroundColor: '#18181b', color: '#fff', borderRadius: '16px', padding: '20px', marginBottom: '16px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
             <span style={{ fontSize: '11px', opacity: 0.8, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Saldo Geral Acumulado</span>
             <div style={{ fontSize: '30px', fontWeight: 'bold', margin: '6px 0 14px 0' }}>
@@ -240,7 +250,7 @@ export default function App() {
               
               <input
                 type="text"
-                placeholder="Descrição (ex.: Jantar, Renda, Salário)"
+                placeholder="Descrição (ex.: Jantar, Renda)"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
                 style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d4d4d8', boxSizing: 'border-box', fontSize: '13px' }}
@@ -255,13 +265,14 @@ export default function App() {
                   onChange={(e) => setValor(e.target.value)}
                   style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d4d4d8', boxSizing: 'border-box', fontSize: '13px' }}
                 />
+                
                 <select
                   value={tipo}
                   onChange={(e) => setTipo(e.target.value)}
-                  style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d4d4d8', backgroundColor: '#fff', fontSize: '13px' }}
+                  style={estiloSelect}
                 >
-                  <option value="despesa">🔴 Despesa</option>
-                  <option value="receita">🟢 Ganho</option>
+                  <option value="despesa">Despesa (🔴)</option>
+                  <option value="receita">Ganho (🟢)</option>
                 </select>
               </div>
 
@@ -269,17 +280,17 @@ export default function App() {
                 <select
                   value={utilizador}
                   onChange={(e) => setUtilizador(e.target.value)}
-                  style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d4d4d8', backgroundColor: '#fff', fontSize: '13px' }}
+                  style={estiloSelect}
                 >
-                  <option value="Guilherme">👤 Guilherme</option>
-                  <option value="Diana">👩 Diana</option>
-                  <option value="Ambos">👥 Ambos</option>
+                  <option value="Guilherme">Guilherme</option>
+                  <option value="Diana">Diana</option>
+                  <option value="Ambos">Ambos</option>
                 </select>
 
                 <select
                   value={categoria}
                   onChange={(e) => setCategoria(e.target.value)}
-                  style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d4d4d8', backgroundColor: '#fff', fontSize: '13px' }}
+                  style={estiloSelect}
                 >
                   {CATEGORIAS.map(cat => (
                     <option key={cat} value={cat}>{cat}</option>
@@ -310,7 +321,7 @@ export default function App() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                       <span style={{ fontSize: '14px', fontWeight: '500', color: '#18181b' }}>{t.descricao}</span>
                       <span style={{ fontSize: '11px', color: '#71717a' }}>
-                        {t.utilizador === 'Guilherme' ? '👤 Guilherme' : t.utilizador === 'Diana' ? '👩 Diana' : '👥 Ambos'} • {t.categoria}
+                        {t.utilizador} • {t.categoria}
                       </span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -333,14 +344,14 @@ export default function App() {
       )}
 
       {!carregando && abaAtiva === 'estatisticas' && (
-        <div>
+        <div style={{ width: '100%' }}>
           <div style={{ backgroundColor: '#fff', padding: '12px', borderRadius: '12px', border: '1px solid #e4e4e7', marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '13px', fontWeight: '600', color: '#18181b' }}>Filtrar Mês:</span>
             <div style={{ display: 'flex', gap: '8px' }}>
               <select
                 value={mesSelecionado}
                 onChange={(e) => setMesSelecionado(parseInt(e.target.value))}
-                style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid #d4d4d8', backgroundColor: '#f4f4f5', fontSize: '12px', fontWeight: '500' }}
+                style={{ ...estiloSelect, width: 'auto', padding: '6px 8px' }}
               >
                 {mesesNomes.map((mes, index) => (
                   <option key={index} value={index}>{mes}</option>
@@ -350,7 +361,7 @@ export default function App() {
               <select
                 value={anoSelecionado}
                 onChange={(e) => setAnoSelecionado(parseInt(e.target.value))}
-                style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid #d4d4d8', backgroundColor: '#f4f4f5', fontSize: '12px', fontWeight: '500' }}
+                style={{ ...estiloSelect, width: 'auto', padding: '6px 8px' }}
               >
                 <option value={2025}>2025</option>
                 <option value={2026}>2026</option>
