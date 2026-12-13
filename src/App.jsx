@@ -39,6 +39,13 @@ export default function App() {
   const [transacoes, setTransacoes] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [abaAtiva, setAbaAtiva] = useState('movimentos');
+  const [categoriaAberta, setCategoriaAberta] = useState(null);
+
+  const formatarData = (isoString) => {
+    if (!isoString) return '';
+    const d = new Date(isoString);
+    return d.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' });
+  };
 
   const dataAtual = new Date();
   const [mesSelecionado, setMesSelecionado] = useState(dataAtual.getMonth());
@@ -321,7 +328,7 @@ export default function App() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                       <span style={{ fontSize: '14px', fontWeight: '500', color: '#18181b' }}>{t.descricao}</span>
                       <span style={{ fontSize: '11px', color: '#71717a' }}>
-                        {t.utilizador} • {t.categoria}
+                      {formatarData(t.data)} • {t.utilizador} • {t.categoria}
                       </span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -422,16 +429,65 @@ export default function App() {
               Total gasto em cada área neste mês
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {gastosPorCategoria.map((item) => (
-                <ItemBarraHorizontal
-                  key={item.categoria}
-                  titulo={item.categoria}
-                  valor={item.total}
-                  max={maxGraficoCategorias}
-                  cor={item.total > 0 ? '#3b82f6' : '#e4e4e7'}
-                />
-              ))}
+           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {gastosPorCategoria.map((item) => {
+                const estaAberta = categoriaAberta === item.categoria;
+                const movimentosDaCategoria = transacoesDoMes.filter(
+                  (t) => t.tipo === 'despesa' && t.categoria === item.categoria
+                );
+
+                return (
+                  <div
+                    key={item.categoria}
+                    style={{
+                      border: '1px solid #e4e4e7',
+                      borderRadius: '12px',
+                      padding: '10px 12px',
+                      backgroundColor: estaAberta ? '#fafafa' : '#ffffff',
+                      transition: 'all 0.2s'
+                    }}
+                  >
+                    <div
+                      onClick={() => setCategoriaAberta(estaAberta ? null : item.categoria)}
+                      style={{ cursor: 'pointer', userSelect: 'none' }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: '#71717a', marginBottom: '2px' }}>
+                        <span>{movimentosDaCategoria.length} {movimentosDaCategoria.length === 1 ? 'registo' : 'registos'}</span>
+                        <span>{estaAberta ? '▲ Fechar' : '▼ Ver detalhes'}</span>
+                      </div>
+                      <ItemBarraHorizontal cor="{item.total" max="{maxGraficoCategorias}" titulo="{item.categoria}" valor="{item.total}"> 0 ? '#3b82f6' : '#e4e4e7'}
+                      />
+                    </div>
+
+                    {estaAberta && (
+                      <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px dashed #d4d4d8', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        {movimentosDaCategoria.length === 0 ? (
+                          <span style={{ fontSize: '12px', color: '#a1a1aa', textAlign: 'center', padding: '6px 0' }}>
+                            Sem despesas nesta categoria neste mês.
+                          </span>
+                        ) : (
+                          movimentosDaCategoria.map((t) => (
+                            <div
+                              key={t.id}
+                              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', padding: '8px 10px', borderRadius: '8px', border: '1px solid #e4e4e7' }}
+                            >
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                                <span style={{ fontSize: '13px', fontWeight: '500', color: '#18181b' }}>{t.descricao}</span>
+                                <span style={{ fontSize: '11px', color: '#71717a' }}>
+                                  {formatarData(t.data)} • {t.utilizador}
+                                </span>
+                              </div>
+                              <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#dc2626' }}>
+                                -{t.valor ? t.valor.toFixed(2) : '0.00'} €
+                              </span>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
