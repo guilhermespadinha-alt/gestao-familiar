@@ -455,7 +455,11 @@ export default function App() {
                         <span>{movimentosDaCategoria.length} {movimentosDaCategoria.length === 1 ? 'registo' : 'registos'}</span>
                         <span>{estaAberta ? '▲ Fechar' : '▼ Ver detalhes'}</span>
                       </div>
-                      <ItemBarraHorizontal cor="{item.total" max="{maxGraficoCategorias}" titulo="{item.categoria}" valor="{item.total}"> 0 ? '#3b82f6' : '#e4e4e7'}
+                     <ItemBarraHorizontal
+                        titulo={item.categoria}
+                        valor={item.total}
+                        max={maxGraficoCategorias}
+                        cor={item.total > 0 ? '#3b82f6' : '#e4e4e7'}
                       />
                     </div>
 
