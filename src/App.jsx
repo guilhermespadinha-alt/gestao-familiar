@@ -325,10 +325,10 @@ export default function App() {
                     key={t.id}
                     style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', padding: '12px', borderRadius: '12px', border: '1px solid #e4e4e7' }}
                   >
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                      <span style={{ fontSize: '14px', fontWeight: '500', color: '#18181b' }}>{t.descricao}</span>
-                      <span style={{ fontSize: '11px', color: '#71717a' }}>
-                      {formatarData(t.data)} • {t.utilizador} • {t.categoria}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', textAlign: 'left' }}>
+                      <span style={{ fontSize: '14px', fontWeight: '500', color: '#18181b', textAlign: 'left', display: 'block' }}>{t.descricao}</span>
+                      <span style={{ fontSize: '11px', color: '#71717a', textAlign: 'left', display: 'block' }}>
+                        {formatarData(t.data)} • {t.utilizador} • {t.categoria}
                       </span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -429,7 +429,7 @@ export default function App() {
               Total gasto em cada área neste mês
             </p>
 
-           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {gastosPorCategoria.map((item) => {
                 const estaAberta = categoriaAberta === item.categoria;
                 const movimentosDaCategoria = transacoesDoMes.filter(
@@ -455,7 +455,7 @@ export default function App() {
                         <span>{movimentosDaCategoria.length} {movimentosDaCategoria.length === 1 ? 'registo' : 'registos'}</span>
                         <span>{estaAberta ? '▲ Fechar' : '▼ Ver detalhes'}</span>
                       </div>
-                     <ItemBarraHorizontal
+                      <ItemBarraHorizontal
                         titulo={item.categoria}
                         valor={item.total}
                         max={maxGraficoCategorias}
@@ -475,9 +475,9 @@ export default function App() {
                               key={t.id}
                               style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', padding: '8px 10px', borderRadius: '8px', border: '1px solid #e4e4e7' }}
                             >
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                                <span style={{ fontSize: '13px', fontWeight: '500', color: '#18181b' }}>{t.descricao}</span>
-                                <span style={{ fontSize: '11px', color: '#71717a' }}>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', textAlign: 'left' }}>
+                                <span style={{ fontSize: '13px', fontWeight: '500', color: '#18181b', textAlign: 'left', display: 'block' }}>{t.descricao}</span>
+                                <span style={{ fontSize: '11px', color: '#71717a', textAlign: 'left', display: 'block' }}>
                                   {formatarData(t.data)} • {t.utilizador}
                                 </span>
                               </div>
